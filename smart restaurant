@@ -1,0 +1,75 @@
+import java.util.Scanner;
+
+public class SmartRestaurantOrder {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        final double DRINK_COST = 15.50;
+        final double STUDENT_DISCOUNT = 0.10;
+        final double SENIOR_DISCOUNT = 0.05;
+        final double TIP_RATE = 0.10;
+
+        System.out.print("Customer's name: ");
+        String name = input.nextLine();
+
+        System.out.print("Customer's age: ");
+        int age = input.nextInt();
+
+        System.out.print("Price of the meal: ");
+        double mealCost = input.nextDouble();
+
+        System.out.print("Number of drinks ordered: ");
+        int numberOfDrinks = input.nextInt();
+
+        System.out.print("Are you a student? (true/false): ");
+        boolean isStudent = input.nextBoolean();
+
+        System.out.print("Service rating from 1 to 5: ");
+        int serviceRating = input.nextInt();
+
+        if (serviceRating < 1 || serviceRating > 5) {
+            System.out.println("Error: Service rating must be between 1 and 5.");
+            input.close();
+            return;
+        }
+
+        double drinksCost = numberOfDrinks * DRINK_COST;
+        double subtotal = mealCost + drinksCost;
+
+        double discountRate;
+
+        if (isStudent) {
+            discountRate = STUDENT_DISCOUNT;
+        } else if (age >= 60) {
+            discountRate = SENIOR_DISCOUNT;
+        } else {
+            discountRate = 0.0;
+        }
+
+        double discountAmount = subtotal * discountRate;
+        double amountAfterDiscount = subtotal - discountAmount;
+
+        double tipAmount;
+
+        if (serviceRating == 4 || serviceRating == 5) {
+            tipAmount = amountAfterDiscount * TIP_RATE;
+        } else {
+            tipAmount = 0.0;
+        }
+
+        double finalBill = amountAfterDiscount + tipAmount;
+        int wholeAmount = (int) finalBill;
+
+        System.out.println("\nSMART RESTAURANT");
+        System.out.println("-------------------------");
+        System.out.println("Customer: " + name);
+        System.out.printf("Meal: $%.2f%n", mealCost);
+        System.out.printf("Drinks: $%.2f%n", drinksCost);
+        System.out.printf("Discount: $%.2f%n", discountAmount);
+        System.out.printf("Tip: $%.2f%n", tipAmount);
+        System.out.printf("Final bill: $%.2f%n", finalBill);
+        System.out.println("Whole amount: $" + wholeAmount);
+
+        input.close();
+    }
+}
