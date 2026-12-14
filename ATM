@@ -1,0 +1,115 @@
+import java.util.Scanner;
+
+public class ATM {
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        final int CORRECT_PIN = 1234;
+        final int MAX_ATTEMPTS = 3;
+
+        double balance = 1000.00;
+        String[] transactions = new String[100];
+        int transactionCount = 0;
+
+        boolean loggedIn = false;
+        int attempts = 0;
+
+        System.out.println("Welcome to the ATM");
+
+        while (!loggedIn && attempts < MAX_ATTEMPTS) {
+            System.out.print("Enter your PIN: ");
+            int pin = input.nextInt();
+            attempts++;
+
+            if (pin == CORRECT_PIN) {
+                loggedIn = true;
+                System.out.println("Login successful.\n");
+            } else {
+                System.out.println("Incorrect PIN.");
+            }
+        }
+
+        if (!loggedIn) {
+            System.out.println("Maximum attempts reached. Account locked.");
+            input.close();
+            return;
+        }
+
+        int option;
+
+        do {
+            System.out.println("\n===== ATM MENU =====");
+            System.out.println("1. Check balance");
+            System.out.println("2. Deposit money");
+            System.out.println("3. Withdraw money");
+            System.out.println("4. View transactions");
+            System.out.println("5. Exit");
+            System.out.print("Choose an option: ");
+
+            option = input.nextInt();
+
+            if (option == 1) {
+                System.out.printf("Current balance: R%.2f%n", balance);
+
+            } else if (option == 2) {
+                System.out.print("Enter deposit amount: R");
+                double amount = input.nextDouble();
+
+                if (amount > 0) {
+                    balance += amount;
+
+                    if (transactionCount < transactions.length) {
+                        transactions[transactionCount] =
+                                String.format("Deposited: R%.2f", amount);
+                        transactionCount++;
+                    }
+
+                    System.out.printf("Deposit successful. New balance: R%.2f%n", balance);
+                } else {
+                    System.out.println("Invalid deposit amount.");
+                }
+
+            } else if (option == 3) {
+                System.out.print("Enter withdrawal amount: R");
+                double amount = input.nextDouble();
+
+                if (amount <= 0) {
+                    System.out.println("Invalid withdrawal amount.");
+                } else if (amount > balance) {
+                    System.out.println("Insufficient balance.");
+                } else {
+                    balance -= amount;
+
+                    if (transactionCount < transactions.length) {
+                        transactions[transactionCount] =
+                                String.format("Withdrawn: R%.2f", amount);
+                        transactionCount++;
+                    }
+
+                    System.out.printf("Withdrawal successful. New balance: R%.2f%n", balance);
+                }
+
+            } else if (option == 4) {
+                System.out.println("\n===== TRANSACTION HISTORY =====");
+
+                if (transactionCount == 0) {
+                    System.out.println("No transactions yet.");
+                } else {
+                    for (int i = 0; i < transactionCount; i++) {
+                        System.out.println((i + 1) + ". " + transactions[i]);
+                    }
+                }
+
+            } else if (option == 5) {
+                System.out.println("Thank you for using the ATM.");
+
+            } else {
+                System.out.println("Invalid option. Please try again.");
+            }
+
+        } while (option != 5);
+
+        input.close();
+    }
+}
